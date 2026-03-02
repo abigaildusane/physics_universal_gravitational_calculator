@@ -1,0 +1,31 @@
+# Physics Universal Gravitational Force Calculator
+
+# Gravitational constant (in N·m²/kg²)
+G = 6.674e-11
+
+def gravitational_force(m1, m2, r):
+    """
+    Calculate gravitational force between two objects.
+    
+    Parameters:
+    m1 (float): mass of first object in kg
+    m2 (float): mass of second object in kg
+    r (float): distance between centers in meters
+    
+    Returns:
+    float: gravitational force in Newtons
+    """
+    if r == 0:
+        raise ValueError("Distance between objects cannot be zero.")
+    
+    force = (G * m1 * m2) / (r ** 2)
+    return force
+
+# User input
+m1 = float(input("Enter mass of first object (kg): "))
+m2 = float(input("Enter mass of second object (kg): "))
+r = float(input("Enter distance between objects (m): "))
+
+# Calculate and display force
+F = gravitational_force(m1, m2, r)
+print(f"Gravitational Force = {F:.6e} N")
